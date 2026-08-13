@@ -1,0 +1,46 @@
+{
+  "slug": "scoring-riesgo-crediticio",
+  "title": "Scoring de riesgo crediticio",
+  "thumbnailUrl": "/images/projects/scoring-riesgo-crediticio.png",
+  "shortDescription": "Pipeline lakehouse y modelo XGBoost para estimar probabilidad de default sobre 307K solicitudes de crédito, traducido en pérdida esperada de cartera.",
+  "problem": "Un área de riesgo necesita decidir a quién otorgar crédito minimizando la pérdida esperada de la cartera, sin depender de reglas manuales que no escalan ni se ajustan al comportamiento real de pago de los clientes.",
+  "architecture": "Pipeline de datos tipo lakehouse (bronze / silver / gold) sobre PostgreSQL orquestado con dbt, procesando 307K solicitudes de crédito (dataset Home Credit). En la capa silver/gold derivé variables de negocio: ratio deuda/ingreso, historial de mora en buró y comportamiento de pago histórico.",
+  "methodology": "Entrené y comparé Regresión Logística contra XGBoost. Seleccioné XGBoost por su mejor desempeño (AUC 0.76, KS 0.39), superando el umbral de 0.30 que la industria financiera considera aceptable para un modelo de scoring. Calculé la pérdida esperada de la cartera con el marco estándar PD × LGD × EAD, traduciendo el score en un impacto monetario interpretable para negocio.",
+  "results": "Dashboard ejecutivo en Power BI con análisis de cosechas (vintage), distribución de score por segmento de riesgo, y comparación de tasa de mora real entre clientes aprobados vs. rechazados bajo un umbral de decisión simulado.",
+  "metrics": [
+    {
+      "label": "AUC",
+      "value": "0.76"
+    },
+    {
+      "label": "KS",
+      "value": "0.39"
+    },
+    {
+      "label": "Solicitudes analizadas",
+      "value": "307K"
+    }
+  ],
+  "tech": [
+    "PostgreSQL",
+    "dbt",
+    "Python",
+    "XGBoost",
+    "Scikit-learn",
+    "Power BI",
+    "Tableau Public"
+  ],
+  "tags": [
+    "Machine Learning",
+    "Data Engineering",
+    "BI"
+  ],
+  "githubUrl": "https://github.com/ChristopherRPS/scoring-riesgo-crediticio",
+  "datasetNote": "Dataset público Home Credit",
+  "dashboard": {
+    "tool": "Tableau Public",
+    "note": "Dashboard diseñado en Power BI y republicado en Tableau Public para acceso interactivo público, sin restricciones de administrador de tenant.",
+    "embedUrl": "https://public.tableau.com/views/scoring-riesgo-crediticio/ScoringdeRiesgoCrediticio?:showVizHome=no&:embed=true"
+  },
+  "order": 1
+}

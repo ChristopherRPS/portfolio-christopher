@@ -1,0 +1,43 @@
+{
+  "slug": "fraude-transacciones-bancarias",
+  "title": "Detección de fraude en transacciones bancarias",
+  "thumbnailUrl": "/images/projects/fraude-transacciones-bancarias.png",
+  "shortDescription": "Clasificación de fraude sobre 285K transacciones con 0.17% de casos positivos, priorizando recall según el impacto de negocio del fraude no detectado.",
+  "problem": "En fraude, el costo de no detectar una transacción fraudulenta suele ser mayor que el costo de revisar una transacción legítima de más. El reto es ajustar el modelo a ese trade-off de negocio, no solo optimizar precisión.",
+  "architecture": "EDA y pipeline de clasificación sobre un dataset de 285K transacciones bancarias con 0.17% de fraude, identificando patrones de riesgo por monto y horario. El pipeline quedó conectado a un dashboard automatizado para monitoreo continuo.",
+  "methodology": "Comparé modelos de clasificación y ajusté el umbral de decisión priorizando recall (84.7%) sobre precisión, justificando el trade-off según el impacto de negocio del fraude no detectado. Diagnostiqué y resolví fallas de producción por inconsistencia de esquema entre el entorno de entrenamiento y el pipeline, documentándolo como mejora futura empaquetada con sklearn.Pipeline.",
+  "results": "Dashboard ejecutivo en Power BI con KPIs de monto en riesgo, precisión del modelo y matriz de confusión en vivo, conectado a un pipeline automatizado.",
+  "metrics": [
+    {
+      "label": "Recall",
+      "value": "84.7%"
+    },
+    {
+      "label": "Transacciones",
+      "value": "285K"
+    },
+    {
+      "label": "Tasa de fraude",
+      "value": "0.17%"
+    }
+  ],
+  "tech": [
+    "Python",
+    "Pandas",
+    "Scikit-learn",
+    "Power BI",
+    "Tableau Public"
+  ],
+  "tags": [
+    "Machine Learning",
+    "BI"
+  ],
+  "githubUrl": "https://github.com/ChristopherRPS/fraud-detection-banking",
+  "datasetNote": "Dataset público de transacciones bancarias",
+  "dashboard": {
+    "tool": "Tableau Public",
+    "note": "Dashboard evaluado sobre el conjunto de prueba (20%), nunca visto por el modelo durante el entrenamiento — mismas métricas que el README (recall 84.7%, precisión 80.6%). Diseñado originalmente en Power BI, republicado en Tableau Public para acceso interactivo sin restricciones de tenant.",
+    "embedUrl": "https://public.tableau.com/views/Deteccindefraudeentransaccionesbancarias/Deteccindefraudeentransaccionesbancarias?:showVizHome=no&:embed=true"
+  },
+  "order": 2
+}

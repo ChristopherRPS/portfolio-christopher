@@ -1,0 +1,22 @@
+[
+  {
+    "category": "Lenguajes y consulta",
+    "items": ["SQL", "SQL Server", "PostgreSQL", "Python", "Pandas", "NumPy"]
+  },
+  {
+    "category": "Data engineering",
+    "items": ["dbt", "Apache Airflow", "Apache Kafka", "Docker", "Arquitectura lakehouse (Bronze/Silver/Gold)", "Modelado dimensional", "Pipelines batch y streaming"]
+  },
+  {
+    "category": "BI y visualización",
+    "items": ["Power BI", "DAX", "Metabase", "Excel avanzado", "Dashboarding", "Reporting"]
+  },
+  {
+    "category": "Machine learning",
+    "items": ["Scikit-learn", "XGBoost", "Feature engineering", "Evaluación de modelos (AUC, KS)", "Credit risk modeling"]
+  },
+  {
+    "category": "Cloud y herramientas",
+    "items": ["Azure (DP-900)", "Git", "GitHub", "Google Analytics"]
+  }
+]

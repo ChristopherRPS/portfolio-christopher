@@ -1,0 +1,46 @@
+{
+  "slug": "churn-telecom",
+  "title": "Predicción de fuga de clientes (churn) — telecom",
+  "thumbnailUrl": "/images/projects/churn-telecom.png",
+  "shortDescription": "Pipeline en capas con dbt y modelo de churn interpretable para priorizar retención sobre 7,043 clientes, con $2.44M de CLV en riesgo identificado.",
+  "problem": "Retener clientes cuesta menos que adquirirlos, pero el equipo de retención no puede contactar a toda la base. El negocio necesita saber a quién priorizar y por qué se están yendo.",
+  "architecture": "Pipeline de datos en capas (bronze / silver / gold) con dbt sobre PostgreSQL, procesando 7,043 clientes (dataset Telco Customer Churn) y derivando variables de negocio: segmento de antigüedad, engagement por servicios contratados y CLV proyectado. Automaticé el scoring mensual con Apache Airflow (extracción → dbt → scoring), contenerizado con Docker, replicando en producción el mismo flujo validado en desarrollo.",
+  "methodology": "Entrené y comparé Regresión Logística, Random Forest y XGBoost, seleccionando Regresión Logística por su mejor desempeño (AUC 0.84) y por la interpretabilidad de sus coeficientes para explicar factores de churn al negocio. Ajusté el umbral de decisión (0.30) priorizando recall (75.7%) sobre precisión, identificando el tipo de contrato y la antigüedad como los factores más determinantes de la cancelación.",
+  "results": "Dashboard ejecutivo en Power BI que prioriza clientes en riesgo alto por CLV en riesgo ($2.44M), con desglose de churn por segmento/plan y principales factores de cancelación.",
+  "metrics": [
+    {
+      "label": "AUC",
+      "value": "0.84"
+    },
+    {
+      "label": "Recall",
+      "value": "75.7%"
+    },
+    {
+      "label": "CLV en riesgo",
+      "value": "$2.44M"
+    }
+  ],
+  "tech": [
+    "PostgreSQL",
+    "dbt",
+    "Apache Airflow",
+    "Docker",
+    "Python",
+    "Power BI",
+    "Tableau Public"
+  ],
+  "tags": [
+    "Data Engineering",
+    "Machine Learning",
+    "BI"
+  ],
+  "githubUrl": "https://github.com/ChristopherRPS/churn-telecom",
+  "datasetNote": "Dataset público Telco Customer Churn",
+  "dashboard": {
+    "tool": "Tableau Public",
+    "note": "Dashboard diseñado en Power BI y republicado en Tableau Public para acceso interactivo público, sin restricciones de administrador de tenant.",
+    "embedUrl": "https://public.tableau.com/views/churn_telecom_17866559414110/PrediccindeFugadeClientesChurn?:showVizHome=no&:embed=true"
+  },
+  "order": 3
+}

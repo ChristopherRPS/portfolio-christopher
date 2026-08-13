@@ -1,0 +1,24 @@
+{
+  "slug": "ecommerce-etl-pipeline",
+  "title": "Pipeline ETL de e-commerce",
+  "thumbnailUrl": "/images/projects/ecommerce-etl-pipeline.png",
+  "shortDescription": "Pipeline ETL end-to-end orquestado con Airflow y Docker sobre ~100K registros de e-commerce, con modelado en esquema estrella y tests de calidad de datos.",
+  "problem": "Sin un modelo de datos ni orquestación confiable, cada consulta analítica de negocio (ventas por región, tiempos de entrega) requiere trabajo manual repetido y propenso a error.",
+  "architecture": "Pipeline ETL end-to-end totalmente orquestado con Apache Airflow, contenerizado con Docker, que procesa ~100K registros de e-commerce (dataset Olist). Modelé un esquema estrella con 4 tablas de dimensión y hechos sobre PostgreSQL para optimizar consultas analíticas de negocio.",
+  "methodology": "Integré dbt directamente en el DAG de Airflow para automatizar transformaciones, incluyendo tests de calidad de datos y manejo de dependencias entre tablas fuente y vistas derivadas.",
+  "results": "Dashboard en Metabase con métricas clave de negocio: ventas por región/categoría y tiempos de entrega.",
+  "metrics": [
+    { "label": "Registros procesados", "value": "~100K" },
+    { "label": "Tablas modeladas", "value": "4" },
+    { "label": "Orquestación", "value": "Airflow + Docker" }
+  ],
+  "tech": ["Apache Airflow", "Docker", "dbt", "PostgreSQL", "Metabase"],
+  "tags": ["Data Engineering", "BI"],
+  "githubUrl": "https://github.com/ChristopherRPS/ecommerce-etl-pipeline",
+  "datasetNote": "Dataset público Olist",
+  "dashboard": {
+    "tool": "Metabase",
+    "note": "Capturas del dashboard disponibles en el repositorio del proyecto."
+  },
+  "order": 4
+}
