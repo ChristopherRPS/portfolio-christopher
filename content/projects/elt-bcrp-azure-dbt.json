@@ -1,0 +1,24 @@
+{
+  "slug": "elt-bcrp-azure-dbt",
+  "title": "ELT de Indicadores Económicos del BCRP — Azure + dbt",
+  "thumbnailUrl": "/images/projects/elt-bcrp-azure-dbt.png",
+  "shortDescription": "Pipeline ELT que extrae series del Banco Central de Reserva del Perú y las transforma con dbt (bronze/silver/gold), desplegado en Azure real con infraestructura como código.",
+  "problem": "Los indicadores económicos públicos del BCRP (tipo de cambio, reservas internacionales, inflación) se consultan vía API pero no hay una capa analítica lista para cruzar series, versionarlas ni consultarlas con SQL — un equipo de análisis económico necesita un warehouse confiable que se actualice de forma repetible.",
+  "architecture": "Pipeline ELT en dos fases: Fase 1 corre 100% local con DuckDB y dbt-core (sin costo), Fase 2 despliega la misma lógica dbt sobre Azure real — Azure Data Lake Storage Gen2 como landing zone del bronze, Azure Database for PostgreSQL Flexible Server como warehouse de la capa gold, e infraestructura completa provisionada con Terraform (Resource Group, Key Vault, Storage Account, Postgres Flexible Server).",
+  "methodology": "Extraigo series del API público del BCRP (tipo de cambio, reservas internacionales, IPC), las aplano a bronze en JSON Lines, y las transformo con dbt siguiendo bronze/silver/gold hasta un modelo dimensional (fct_indicadores_economicos + dim_fecha + dim_serie), validado con 9/9 tests de calidad (not_null, unique, relationships) en verde tanto en local como en Azure. Documenté también una decisión real de cambio de herramienta: migré de Azure SQL Database + dbt-sqlserver a Azure Database for PostgreSQL + dbt-postgres tras encontrar incompatibilidades no resueltas entre versiones del adaptador de la comunidad.",
+  "results": "Pipeline corriendo de punta a punta contra infraestructura Azure real desplegada con Terraform, con 9/9 tests de calidad en verde y datos de la capa gold consultables por SQL directo desde el warehouse en la nube (join entre el hecho y la dimensión de series).",
+  "metrics": [
+    { "label": "Tests de calidad", "value": "9/9" },
+    { "label": "Series económicas", "value": "3" },
+    { "label": "Infraestructura", "value": "Terraform" }
+  ],
+  "tech": ["dbt", "DuckDB", "Azure Database for PostgreSQL", "Azure Data Lake Storage Gen2", "Terraform", "Apache Airflow", "Python"],
+  "tags": ["Data Engineering", "BI"],
+  "githubUrl": "https://github.com/ChristopherRPS/elt-bcrp-azure-dbt",
+  "datasetNote": "Fuente: API público del Banco Central de Reserva del Perú (BCRP)",
+  "dashboard": {
+    "tool": "Terraform + Azure",
+    "note": "Sin dashboard BI conectado aún (pendiente en el roadmap) — capturas reales de la infraestructura desplegada en Azure y los tests de calidad en verde disponibles en el repositorio."
+  },
+  "order": 6
+}

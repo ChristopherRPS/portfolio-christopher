@@ -4,7 +4,7 @@ export interface ProjectMetric {
 }
 
 export interface ProjectDashboard {
-  tool: "Power BI" | "Tableau Public" | "Metabase" | "Ninguno";
+  tool: "Power BI" | "Tableau Public" | "Metabase" | "Databricks Workflow" | "Terraform + Azure" | "Ninguno";
   embedUrl?: string;
   note: string;
 }

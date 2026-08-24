@@ -1,0 +1,24 @@
+{
+  "slug": "denuncias-policiales-pyspark-peru",
+  "title": "Denuncias Policiales del Perú — PySpark + Delta Lake",
+  "thumbnailUrl": "/images/projects/denuncias-policiales-pyspark-peru.png",
+  "shortDescription": "Pipeline a escala con PySpark sobre Delta Lake en Databricks, procesando 369K registros reales (7.36M denuncias) de la PNP con arquitectura bronze/silver/gold.",
+  "problem": "Las denuncias policiales del Perú se publican como datos abiertos pero sin limpieza ni modelado — analizarlas a nivel nacional por modalidad, ubicación y tiempo requiere primero resolver inconsistencias reales de calidad de dato (ubigeos truncados, geografías con nombres duplicados) antes de poder construir cualquier reporte confiable.",
+  "architecture": "Pipeline PySpark sobre Delta Lake en Databricks Free Edition (compute serverless), con arquitectura bronze/silver/gold y particionamiento explícito por año para procesamiento distribuido. La capa gold expone un modelo dimensional (fct_denuncias + dim_tiempo + dim_ubicacion + dim_modalidad) sobre 369,100 filas reales que representan 7.36 millones de denuncias agregadas, con cobertura de enero 2018 a julio 2026 en los 26 departamentos del país.",
+  "methodology": "Identifiqué y corregí dos problemas reales de calidad de dato encontrados perfilando el CSV: el campo UBIGEO_HECHO pierde el cero inicial en 39% de las filas (resuelto con padding a 6 dígitos), y el mismo ubigeo aparece con más de un nombre de provincia por cambios administrativos históricos (resuelto derivando el nombre canónico más frecuente en vez de confiar en el texto libre). Ante las restricciones reales de Databricks Free Edition (sin clústeres persistentes ni acceso a APIs de cuenta), evalué y descarté un orquestador Airflow externo en favor de Databricks Workflows nativo, documentando la decisión y dejando además un DAG de Airflow de referencia para mantener ese conocimiento demostrable.",
+  "results": "Pipeline desplegado y corrido de punta a punta en Databricks real, con el Workflow bronze → silver → gold ejecutado exitosamente 3 de 3 veces sobre datos reales, validado localmente contra el 100% del dataset antes de subir a producción.",
+  "metrics": [
+    { "label": "Registros reales", "value": "369K" },
+    { "label": "Denuncias representadas", "value": "7.36M" },
+    { "label": "Corridas exitosas", "value": "3/3" }
+  ],
+  "tech": ["PySpark", "Delta Lake", "Databricks", "Python", "GitHub Actions"],
+  "tags": ["Data Engineering"],
+  "githubUrl": "https://github.com/ChristopherRPS/denuncias-policiales-pyspark-peru",
+  "datasetNote": "Dataset público: Denuncias Policiales PNP — Plataforma Nacional de Datos Abiertos del Perú",
+  "dashboard": {
+    "tool": "Databricks Workflow",
+    "note": "Proyecto de ingeniería de datos puro, sin dashboard BI conectado — evidencia del pipeline corriendo de punta a punta en Databricks real (3/3 ejecuciones exitosas del Workflow bronze → silver → gold) disponible en el repositorio."
+  },
+  "order": 5
+}
