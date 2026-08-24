@@ -36,9 +36,11 @@ export default function Hero() {
           </h1>
 
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate">
-            De datos crudos a decisiones de negocio: construyo pipelines ETL/ELT,
-            arquitecturas lakehouse y modelos predictivos, con foundations sólidas
-            en Data Engineering y BI. He analizado más de{" "}
+            De datos crudos a decisiones de negocio: construyo pipelines ETL/ELT
+            y arquitecturas lakehouse (bronze/silver/gold) con dbt, tanto sobre
+            PostgreSQL como en la nube de Azure con infraestructura desplegada
+            como código (Terraform), además de pipelines de streaming en
+            tiempo real con Kafka. He analizado más de{" "}
             <span className="font-mono font-medium text-ink">650,000 registros</span>{" "}
             traduciendo resultados técnicos en indicadores accionables.
           </p>
@@ -71,7 +73,7 @@ export default function Hero() {
               <div className="mt-1 text-xs text-mist">registros analizados</div>
             </div>
             <div>
-              <div className="font-mono text-2xl font-medium text-accent-strong">4</div>
+              <div className="font-mono text-2xl font-medium text-accent-strong">6</div>
               <div className="mt-1 text-xs text-mist">proyectos end-to-end</div>
             </div>
             <div>

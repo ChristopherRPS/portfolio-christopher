@@ -1,11 +1,11 @@
 [
   {
     "category": "Lenguajes y consulta",
-    "items": ["SQL", "SQL Server", "PostgreSQL", "Python", "Pandas", "NumPy"]
+    "items": ["SQL", "SQL Server", "PostgreSQL", "DuckDB", "Python", "Pandas", "NumPy"]
   },
   {
     "category": "Data engineering",
-    "items": ["dbt", "Apache Airflow", "Apache Kafka", "Docker", "Arquitectura lakehouse (Bronze/Silver/Gold)", "Modelado dimensional", "Pipelines batch y streaming"]
+    "items": ["dbt", "Apache Airflow", "Apache Kafka", "WebSockets", "Docker", "Arquitectura lakehouse (Bronze/Silver/Gold)", "Modelado dimensional", "Orquestación de workflows", "Pipelines batch y streaming", "Procesamiento de eventos en tiempo real"]
   },
   {
     "category": "BI y visualización",
@@ -17,6 +17,6 @@
   },
   {
     "category": "Cloud y herramientas",
-    "items": ["Azure (DP-900)", "Git", "GitHub", "Google Analytics"]
+    "items": ["Azure (DP-900)", "Terraform", "Infraestructura como Código (IaC)", "CI/CD", "Git", "GitHub", "GitHub Actions", "Google Analytics"]
   }
 ]
